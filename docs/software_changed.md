@@ -17,6 +17,7 @@ until it is merged.
 | [colcon-ros-distro](https://github.com/rep159-testing/colcon-ros-distro) | [`rep159`](https://github.com/rep159-testing/colcon-ros-distro/tree/rep159) | [Own packages of an extended distribution](#colcon-ros-distro) |
 | [rosdistro-reviewer](https://github.com/rep159-testing/rosdistro-reviewer) | [`rep159`](https://github.com/rep159-testing/rosdistro-reviewer/tree/rep159) | [End-of-life dates](#rosdistro-reviewer) |
 | [reprepro-updater](https://github.com/rep159-testing/reprepro-updater) | [`rep159`](https://github.com/rep159-testing/reprepro-updater/tree/rep159) | [Package prefix in the sync jobs](#reprepro-updater) |
+| [rosinstall_generator](https://github.com/rep159-testing/rosinstall_generator) | [`rep159`](https://github.com/rep159-testing/rosinstall_generator/tree/rep159) | [Source workspaces that stop at binary parents](#rosinstall_generator) |
 | [ros_workspace](https://github.com/rep159-testing/ros_workspace) | [`rep159`](https://github.com/rep159-testing/ros_workspace/tree/rep159) | [Setup files that chain the parents](#ros_workspace) |
 | [ros_workspace_shell](https://github.com/rep159-testing/ros_workspace_shell) | [`rep159`](https://github.com/rep159-testing/ros_workspace_shell/tree/rep159) | [Setup files without ament](#ros_workspace_shell) |
 
@@ -182,6 +183,34 @@ the REP 159 versions of both released there.
   `vendor-extendable-`): the sync filter and the cleanup select the
   packages by that prefix instead of `ros-<rosdistro>-`. For distributions
   whose binary names come from a `binary_rule`.
+
+## rosinstall_generator
+
+- **The walks stop at `binary_import` parents.** `--deps`,
+  `--deps-up-to`, `ALL` and `--repos ALL` list the child's repositories
+  only: the parents' packages are binaries (`ros-lyrical-*`) that rosdep
+  installs. The log lists the parent packages left out, with the
+  distribution that releases them. A parent package named on the command
+  line is kept without its dependencies, with a warning.
+  `source_rebuild` parents are walked as before.
+- **`--include-binary-import-parents`** walks through the binary parents
+  too, to build the whole stack from source where a parent has no
+  binaries.
+- **`--upstream-development` across the boundary.** The child's own
+  repositories get their development branch, the parents' their release
+  (a parent repository without a release keeps its development branch,
+  with a warning). The parents are walked through their release
+  manifests, so a parent cache without source manifests, like the
+  official Lyrical one, no longer drops them. A `source_rebuild` child
+  that forks a parent's package in a repository of its own gets its fork.
+
+In the Lyrical example, `rosinstall_generator dispatcher --rosdistro
+my-extended-distro --upstream-development --deps` gives dispatcher alone,
+at `master`, and logs the 9 Lyrical packages to install as binaries
+(`rclcpp`, `sensor_msgs`, ...). With `--include-binary-import-parents` it
+gives 51 repositories, the Lyrical ones at their release. ros_buildfarm
+does not use rosinstall_generator; its CI walk applies the same
+boundary.
 
 ## ros_workspace
 

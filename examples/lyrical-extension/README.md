@@ -200,10 +200,6 @@ no parent prefix and does not add the workspace package. Its
   so CI and release jobs for `my-extended-distro` fail until REP 159
   rosdistro and rosdep are released to the ROS apt repositories, or the
   containers are patched to pip-install the forks.
-- **rosinstall_generator** is not in `rep159.repos`. Its `rep159`
-  branch stops `--deps` at Lyrical's packages; upstream walks into
-  Lyrical's repositories. The child's unreleased packages need
-  `--upstream-development`. See [the rosinstall_generator note](../../docs/rosinstall_generator.md).
 - **Lyrical has no `distribution_eol_date`** in the official index, so the
   check that a child does not outlive its parent has nothing to compare
   against.

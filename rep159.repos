@@ -35,6 +35,10 @@ repositories:
     type: git
     url: https://github.com/rep159-testing/reprepro-updater.git
     version: rep159
+  tools/rosinstall_generator:
+    type: git
+    url: https://github.com/rep159-testing/rosinstall_generator.git
+    version: rep159
   # Only needed to test building .debs locally, with colcon-ros-buildfarm
   tools/colcon-ros-distro:
     type: git

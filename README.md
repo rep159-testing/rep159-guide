@@ -21,7 +21,6 @@ repository says which versions work together and how to use them.
 | [`rep159.repos`](rep159.repos) | Every REP 159 component as one colcon workspace, on its `rep159` branch or on the branch of an open pull request into `rep159`. |
 | [`examples/lyrical-extension`](examples/lyrical-extension) | A third-party distribution, `my-extended-distro`, that extends the official ROS 2 Lyrical with `binary_import`: index, distribution file, checks, a container build, and the release steps. |
 | [`docs/software_changed.md`](docs/software_changed.md) | The tools changed for REP 159, the branch of each one, and the features it adds. |
-| [`docs/rosinstall_generator.md`](docs/rosinstall_generator.md) | What rosinstall_generator's `rep159` branch does with an extended distribution, and what it leaves out. |
 
 ## Quick start
 
