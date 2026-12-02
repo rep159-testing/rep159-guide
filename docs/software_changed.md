@@ -5,7 +5,7 @@ The REP 159 versions of the tools live in the
 [`rep159.repos`](../rep159.repos) lists them as one colcon workspace. Each
 tool collects its REP 159 work on a `rep159` branch. For bloom and
 ros_buildfarm, part of that work is still on a branch with an open pull
-request into `rep159` (2026-11-27), and `rep159.repos` uses that branch
+request into `rep159` (2026-12-02), and `rep159.repos` uses that branch
 until it is merged.
 
 | Repository | Branch | Changes |
@@ -101,9 +101,11 @@ Index format version 4:
 - **Workspace package.** Every package of the distribution depends on the
   distribution's `workspace_package`. `ament_cmake_core` and
   `ament_package` are left out only when that package is `ros_workspace`.
-  The workspace package itself is built with
-  `-DROS_WORKSPACE_PARENT_PREFIX_PATH` set to the parents' prefixes, and
-  depends on each parent's own workspace package.
+  So is `ros_workspace_shell`, which `ros_workspace` depends on for the
+  setup files of the prefix. The workspace package, and
+  `ros_workspace_shell` when the workspace package is `ros_workspace`, are
+  built with `-DROS_WORKSPACE_PARENT_PREFIX_PATH` set to the parents'
+  prefixes, and depend on each parent's own workspace package.
 - **Names and prefixes.** Debian package names come from
   `get_binary_package_name()` (`binary_rule`). The install prefix and the
   parents' prefixes come from `get_install_prefix()` (`install_rule`).
@@ -163,7 +165,8 @@ the REP 159 versions of both released there.
   logs how many it skipped. The repositories of a `source_rebuild` parent
   are still discovered, since the child rebuilds them. With a rosdistro
   that has no REP 159 support, nothing changes. Used by the example's
-  [local release](../examples/lyrical-extension/README.md#6-release-the-debs-locally).
+  local release, still in
+  [rep159-guide#1](https://github.com/rep159-testing/rep159-guide/pull/1).
 
 ## rosdistro-reviewer
 
