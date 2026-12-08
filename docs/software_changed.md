@@ -3,16 +3,16 @@
 The REP 159 versions of the tools live in the
 [rep159-testing](https://github.com/rep159-testing) organization, and
 [`rep159.repos`](../rep159.repos) lists them as one colcon workspace. Each
-tool collects its REP 159 work on a `rep159` branch. For bloom and
-ros_buildfarm, part of that work is still on a branch with an open pull
-request into `rep159` (2026-12-02), and `rep159.repos` uses that branch
-until it is merged.
+tool collects its REP 159 work on a `rep159` branch. For ros_buildfarm,
+part of that work is still on a branch with an open pull request into
+`rep159` (2026-12-08), and `rep159.repos` uses that branch until it is
+merged.
 
 | Repository | Branch | Changes |
 |---|---|---|
 | [rosdistro](https://github.com/rep159-testing/rosdistro) | [`rep159`](https://github.com/rep159-testing/rosdistro/tree/rep159) | [Distribution format 3, index format 4](#rosdistro) |
 | [rosdep](https://github.com/rep159-testing/rosdep) | [`rep159`](https://github.com/rep159-testing/rosdep/tree/rep159) | [Keys of extended distributions](#rosdep) |
-| [bloom](https://github.com/rep159-testing/bloom) | [`feat/rep159-workspace-package`](https://github.com/rep159-testing/bloom/tree/feat/rep159-workspace-package) | [Debian packages built against the parents](#bloom) |
+| [bloom](https://github.com/rep159-testing/bloom) | [`rep159`](https://github.com/rep159-testing/bloom/tree/rep159) | [Debian packages built against the parents](#bloom) |
 | [ros_buildfarm](https://github.com/rep159-testing/ros_buildfarm) | [`feat/rep159-core`](https://github.com/rep159-testing/ros_buildfarm/tree/feat/rep159-core) | [CI and release jobs](#ros_buildfarm) |
 | [colcon-ros-distro](https://github.com/rep159-testing/colcon-ros-distro) | [`rep159`](https://github.com/rep159-testing/colcon-ros-distro/tree/rep159) | [Own packages of an extended distribution](#colcon-ros-distro) |
 | [rosdistro-reviewer](https://github.com/rep159-testing/rosdistro-reviewer) | [`rep159`](https://github.com/rep159-testing/rosdistro-reviewer/tree/rep159) | [End-of-life dates](#rosdistro-reviewer) |
